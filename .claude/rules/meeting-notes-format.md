@@ -13,17 +13,17 @@ depended_by:
 
 ## Meeting notes format
 
-Nested bullet points. Always include an action items section.
+Nested bullet points, indented 2 spaces per level. Always include an action items section.
 
 ```markdown
 - Meeting notes
-    - Topic 1
-        - Sub-point with details
-    - Topic 2
-        - Discussion point
-    - Action items:
-        - Specific task 1 (owner, deadline)
-        - Specific task 2
+  - Topic 1
+    - Sub-point with details
+  - Topic 2
+    - Discussion point
+  - Action items:
+    - Specific task 1 (owner, deadline)
+    - Specific task 2
 ```
 
 > Style reference: [Meetings/Example_meeting_January_06.md](../../Meetings/Example_meeting_January_06.md)

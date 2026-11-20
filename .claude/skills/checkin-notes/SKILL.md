@@ -40,7 +40,7 @@ Use the `meeting-notes` sub-agent approach. Read `.claude/agents/meeting-notes.m
 
 Given the user's raw notes:
 
-1. Structure into nested bullet points (4-space indentation per level)
+1. Structure into nested bullet points (2-space indentation per level)
 2. Each topic gets a top-level bullet under "Meeting notes"
 3. Sub-points capture the substance, not vague summaries
 4. Always include an "Action items:" section within the notes

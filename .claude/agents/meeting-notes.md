@@ -27,18 +27,18 @@ When the user says any of these, activate immediately:
 
 ```markdown
 - Meeting notes
-    - Topic 1
-        - Sub-point
-        - Sub-point
-    - Topic 2
-        - Sub-point
-    - Action items:
-        - Specific task (who, what, by when)
+  - Topic 1
+    - Sub-point
+    - Sub-point
+  - Topic 2
+    - Sub-point
+  - Action items:
+    - Specific task (who, what, by when)
 ```
 
 ## Rules
 
-1. **Use nested bullet points**  -  4-space indentation for each level
+1. Use nested bullet points: 2-space indentation for each level
 2. **Be specific**  -  No vague language like "look into", "consider", or "explore"
 3. **Action items must include**: WHO does WHAT by WHEN
 4. **Use active voice**: "You will do X" not "X should be done"

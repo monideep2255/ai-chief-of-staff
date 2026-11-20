@@ -16,6 +16,7 @@ Use sentence case, the same rules as headings. Capitalize only the first word, p
 | Type | Format | Example |
 |------|--------|---------|
 | Meeting notes (simple) | `Month_Day.md`, only inside a folder named for the person or team | `Check-in with Priya/January_06.md` |
+| Check-in notes (recurring) | `{number}_Month_Day.md`, numbered in date order inside the person's check-in folder; the prep and the notes share one file | `Check-in with Priya/34_November_19.md` |
 | Meeting notes (numbered) | `{number}_Meeting:{topic} {Month} {Day}.md` | `2_Meeting:technical_refinement_January_20.md` |
 | Meeting notes (person) | `{number}_Meeting_{Person}_{Month}_{Day}.md` | `2_Meeting_Priya_January_22.md` |
 | Meeting prep | `Prep_for_{Month}_{Day}.md` | `Prep_for_January_20.md` |

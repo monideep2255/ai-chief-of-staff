@@ -14,13 +14,11 @@ depended_by:
   - .claude/README.md
   - DEPENDENCIES.md
   - SYSTEM_OVERVIEW.md
-  - .agents/CLAUDE_LINKAGE.md
-  - .claude/skills/prism-context/references/workflows.md
 ---
 
 # Jira sprint tickets
 
-Learn the target Jira project's actual conventions from live evidence, then produce self-contained tickets and useful subtasks without copying stale metadata from an unrelated issue. Use this skill for any Jira project. Load a project-context skill as an evidence source when one exists, but keep project keys, fields, labels, and workflow states out of this reusable body.
+Learn the target Jira project's actual conventions from live evidence, then produce self-contained tickets and useful subtasks without copying stale metadata from an unrelated issue. Use this skill for any Jira project. Load a project-context skill as an evidence source when one exists, and resolve project keys, fields and workflow states from the target project.
 
 ## Modes
 
@@ -29,6 +27,18 @@ Learn the target Jira project's actual conventions from live evidence, then prod
 | `/jira-sprint-tickets review <issue-or-board>` | Read-only review of structure, metadata, hierarchy, and reusable conventions |
 | `/jira-sprint-tickets draft <goal>` | Parent-ticket and optional subtask preview with unresolved metadata shown explicitly |
 | `/jira-sprint-tickets create` | Create only the previously approved preview, parallelize independent writes, then verify every mutation with a second authenticated read |
+
+## Confirm creation metadata
+
+For `draft` or `create`, check the session for these explicit user choices. Ask for each missing choice, one question at a time:
+
+- Epic or parent: The exact existing issue key, a named parent to be created in the approved batch, or an explicit decision to use no Epic when the project permits it. Every subtask still requires its direct parent.
+- Estimate: The story-point value and where it applies, or an explicit decision to leave the ticket unestimated.
+- Tags: The exact Jira labels, including the applicable project tags. Ask which target-project tags apply; do not carry labels over from another project. An empty label set needs explicit confirmation that no tags apply.
+
+Reuse choices already supplied for this work; do not ask again. For batches, confirm which tickets share a choice and which need separate values. Live conventions, exemplar metadata and Jira defaults are evidence, not user confirmation.
+
+A draft may show unresolved choices. Creation must wait until all three are confirmed for every ticket, even if the user approves a preview that still contains unknowns.
 
 ## Establish the project profile
 
@@ -62,17 +72,11 @@ Rewrite credential-oriented work as an access outcome. Use language such as `obt
 
 ## Draft the parent ticket
 
-Use this default structure unless the target project has a stronger verified convention:
+Write the summary in Jira's Summary field. By default, the description has only these three sections:
 
 ```text
-Summary
-[Work area] Action plus concrete object and distinguishing detail
-
 Background
-Why the work exists, where it came from, why it matters now and the authoritative source.
-
-Current state
-What is verified, what is missing and what remains unknown.
+Why the work exists, what is already known and what remains unresolved.
 
 Expected result
 The observable deliverable or changed state.
@@ -81,24 +85,30 @@ Acceptance criteria
 - Testable completion condition
 - Required content or important boundary
 - Evidence, review or verification condition
-
-Notes and references
-- Constraints and exclusions
-- Source links
-- Parent, sprint and related issues
-- Explicit unknowns
 ```
+
+Do not add References, Notes and references, Current state, or other sections unless the user explicitly requests them. Do not insert reference lists into the three permitted sections as a workaround. Keep source evidence in the local working record; add Jira links or attachments only when separately authorized. Put necessary constraints and unknowns in Background or Expected result, and keep Epic and sprint placement in Jira's fields.
 
 Default to the shortest description that makes the work understandable and verifiable:
 
-- Parent ticket: Aim for 100 to 200 words. Use one short background paragraph, no more than three current-state bullets, one short expected-result paragraph, and four to seven one-line acceptance criteria.
+- Parent ticket: Aim for 100 to 200 words. Use one short Background paragraph, one short Expected result paragraph, and at most three acceptance criteria.
+- Acceptance criteria: Use one to three short sentences in plain language, one observable outcome per bullet. Apply this limit to new tickets and revisions of existing tickets. Do not hide a long checklist inside three bullets, nested lists, or compound paragraphs. Put procedures, field lists, test cases, and detailed evidence requirements in the linked plan or supporting document.
 - Subtask: Default to an action-oriented title with no description. Add a description only when the user explicitly requests one or a verified project requirement makes it necessary.
 - Keep shared context, scope, and completion boundaries in the parent. Put detailed implementation notes, research history, and test evidence in linked artifacts instead of repeating them across subtasks.
 - When a subtask description is approved as an exception, use only the minimum detail needed for the handoff. Do not repeat the parent description.
 - Do not repeat the same boundary in every section. State it once where it most affects interpretation.
-- Treat these ranges as defaults, not hard limits. Exceed them only when safety, compliance, reproduction, or an unusually complex handoff requires the detail.
+- The word-count ranges are defaults. The three-criterion limit is a hard maximum unless the user explicitly requests otherwise; complexity alone is not an exception. Keep necessary technical detail in the linked plan or supporting document.
 
 For research or discovery work, also name the decision question, audience, source boundary, required contents, unknowns and exclusions. For bugs, include environment, reproduction steps, actual result and expected result.
+
+## Link only shared sources
+
+- This is an access check for links the user has authorized, not a requirement to add references to a ticket. Keep the three-section description format above unless the user requests an exception.
+- Link documents and pages only when they are shared with the ticket's intended audience. Apply this to descriptions, comments, attachments, remote links, and shared planning pages.
+- Do not link personal-only repositories, private notes, local files, or workstation paths. A document can inform drafting without becoming a ticket reference.
+- Use an established team-shared source or obtain the user's confirmation that the specific document is shared with the intended readers. The agent's ability to open a URL, or its presence on GitHub or Confluence, does not establish audience access.
+- If sharing is unknown or the only copy is personal, omit the link and keep the ticket understandable on its own. Record the reference gap locally rather than linking an inaccessible plan. Detailed checklists still belong outside the ticket; this does not relax the three-criterion limit.
+- Do not publish, upload, copy, or change sharing permissions merely to make a personal document linkable. Those actions require their own authorization. Never restore a personal-only link the user removed.
 
 ## Draft subtasks
 
@@ -112,6 +122,14 @@ Leave the description absent by default. Add one only when the user explicitly r
 Order subtasks by dependency when sequence matters. Keep shared scope, expected result, acceptance criteria, and exclusions in the parent instead of duplicating them in every child.
 
 When test execution depends on data or configuration, make the test contract observable. Name the approved fixture, fields or schema, index or query configuration, representative cases, expected results, pass conditions, and known limits. A demo script is useful only when it reproduces the agreed checks without embedded credentials.
+
+## Summarize tickets in a shared planning page
+
+A shared planning row is a summary, not another ticket description. Follow the user's corrected example and the project-context skill's format for that destination. Do not export the full ticket template, subtask lists, estimates, labels or meeting details into a compact row merely because those details are available.
+
+When the project format calls for one outcome sentence and parent issue references, keep that exact level of detail and preserve the destination's native issue-link or macro style. Leave optional cells blank unless the user supplies content specifically for those cells; do not invent filler such as "to be confirmed." Keep the complete descriptions, acceptance criteria and scheduling details in Jira.
+
+This applies to shared-page summaries. It does not shorten required Jira descriptions or authorize a page write.
 
 ## Plan the mutation graph
 
@@ -129,7 +147,7 @@ Give parallel workers disjoint issue ownership. Never let two workers search and
 Before any Jira write, show:
 
 1. Parent summary and complete description.
-2. Metadata table with confirmed values, proposed values and unresolved fields.
+2. Metadata table with confirmed values, proposed values and unresolved fields. Always show Epic or parent, estimate (including `unestimated`), and exact labels for each ticket or explicitly shared batch.
 3. Subtask summaries and description state. Mark each description `absent` by default, and show complete text only for an approved exception.
 4. Creation order and every planned Jira mutation.
 
@@ -150,7 +168,7 @@ A create error can have an unknown outcome. Never retry blindly. Search again fo
 
 ## Create and verify
 
-After approval:
+After approval and confirmation of the required creation metadata:
 
 1. Run the last-moment duplicate checks.
 2. Create independent parent or standalone tickets concurrently with only approved metadata.
@@ -187,15 +205,17 @@ Deny:
 - Never claim creation or update success without a second authenticated read.
 - Never blind-retry a create, parallelize dependent mutations, or let multiple workers own the same issue target.
 - Never put credential values or private connection details in a ticket, comment, script, log, screenshot, or tracked file.
+- Never add personal-only or unconfirmed-access document links to Jira or a shared planning page.
 - Never delete Jira issues through this skill.
 
 ## Exit checklist
 
 - The target board, project and exemplar were verified live or clearly labeled unavailable.
 - Project-specific field IDs and label behavior were rechecked.
-- The parent is self-contained and its acceptance criteria are observable.
+- The parent description contains only Background, Expected result and Acceptance criteria, with no reference section or reference list, unless the user explicitly requested an exception. It is self-contained and has at most three short, plain-language acceptance criteria, each describing an observable outcome without a hidden checklist.
 - Every subtask title is action-oriented, independently understandable, linked to the parent, and description-free unless an exception was explicitly approved.
 - Unknown metadata remains unresolved rather than invented.
+- Before creation, Epic or parent, estimate or intentional lack of estimate, and exact labels were explicitly confirmed for every ticket; labels include the explicitly confirmed target-project tags.
 - The full batch was previewed before any write.
 - Independent writes ran concurrently while parent-key and returned-ID dependencies remained explicit barriers.
 - Exact-summary checks ran immediately before creation, and every ambiguous outcome was reconciled before any retry.
@@ -203,5 +223,7 @@ Deny:
 - The named board or backlog confirms final placement.
 - Partial failures distinguish created, reused, reconciled, failed, and unrun items without destructive rollback.
 - Credentials and unnecessary personal information were not emitted.
+- Every document/page reference is confirmed shared with the intended readers; personal-only and unconfirmed-access links are omitted.
+- Any shared-page summary matches the user's destination format without copying ticket detail into it or filling unspecified optional cells.
 
 The test: could a teammate understand the parent and each subtask title without private context, verify when the parent is done, and distinguish copied project convention from metadata chosen for this specific work?
