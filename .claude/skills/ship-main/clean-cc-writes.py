@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # depends_on: []
-# depended_by: [.claude/skills/ship/SKILL.md]
+# depended_by: [.claude/skills/ship-main/SKILL.md]
 """Remove working-tree litter before a commit. Three passes over one walk:
 
 1. Claude Code's empty .cc-writes staging folders, plus any .claude parent they
@@ -67,11 +67,11 @@ external repositories.
 
 Standing owner permission was granted 2026-07-15 for the .cc-writes cleanup,
 2026-07-25 for the .DS_Store cleanup, and 2026-09-20 for the scratch cleanup, so
-/ship runs this without asking. Run it with the sandbox disabled: the .cc-writes
+/ship-main runs this without asking. Run it with the sandbox disabled: the .cc-writes
 paths are on the sandbox protected list, so deletion is denied under the sandbox.
 
 Usage:
-    python3 .claude/skills/ship/clean-cc-writes.py [--dry-run] [--include-ignored]
+    python3 .claude/skills/ship-main/clean-cc-writes.py [--dry-run] [--include-ignored]
 
 --dry-run lists each target with the reason it qualifies and deletes nothing.
 --include-ignored lets the scratch pass remove targets inside gitignored folders.
@@ -85,7 +85,7 @@ import subprocess
 import sys
 import unicodedata
 
-# repo root is four levels up: .claude/skills/ship/clean-cc-writes.py
+# repo root is four levels up: .claude/skills/ship-main/clean-cc-writes.py
 REPO_ROOT = os.path.dirname(
     os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 )

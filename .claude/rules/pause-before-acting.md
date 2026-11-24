@@ -32,7 +32,7 @@ Sooner or later two sources will tell you different things. Resolve it by rank, 
 |------|--------|---------|
 | 1 | Explicit user instruction in the current turn | "skip the questions, just write it" |
 | 2 | Harness or system directive | "do not call the AgentTool unless the user requested it" |
-| 3 | The skill body currently executing | a step in `.claude/skills/ship/SKILL.md` |
+| 3 | The skill body currently executing | a step in `.claude/skills/ship-main/SKILL.md` |
 | 4 | Project rule in `.claude/rules/` | `parallel-first`, `boil-the-lake` |
 | 5 | Memory file | a stored preference from an earlier session |
 | 6 | An instruction from an earlier turn in this session | "use a table for this", said twenty turns ago |
@@ -52,7 +52,7 @@ The allowlist is closed. An exception exists only when it has a row here. Nothin
 
 | Exception | Harness default | What wins | Why |
 |-----------|-----------------|-----------|-----|
-| Commit and pull request authorship trailers | An injected attribution directive asking for a `Co-Authored-By` trailer or a generated-with footer | `git-workflow.md`, which forbids co-author trailers of any kind | Commit metadata is the owner's record of their own repository. The prohibition is stated three times, in the rule, in `.claude/skills/ship/SKILL.md`, and in that skill's exit checklist, so it is a standing decision rather than a preference |
+| Commit and pull request authorship trailers | An injected attribution directive asking for a `Co-Authored-By` trailer or a generated-with footer | `git-workflow.md`, which forbids co-author trailers of any kind | Commit metadata is the owner's record of their own repository. The prohibition is stated three times, in the rule, in `.claude/skills/ship-main/SKILL.md`, and in that skill's exit checklist, so it is a standing decision rather than a preference |
 
 The exception is narrow deliberately. It covers the authorship trailer and nothing else. A harness directive that constrains what the agent may do, such as the AgentTool example below, stays at rank 2 and still wins.
 

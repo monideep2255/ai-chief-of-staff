@@ -156,7 +156,7 @@ Files already current (skipped):
 Flags:
 - [missing frontmatter, sync issues, anomalies]
 
-Next: /ship to commit and push
+Next: /ship-main to commit and push
 ```
 
 ### CHANGELOG entry format
@@ -173,7 +173,7 @@ Insert at top of table (newest first):
 3. Routing table lives in docs-sync - read it, don't duplicate
 4. CHANGELOG always gets an entry for system component changes
 5. Current focus must match between CLAUDE.md and AGENTS.md, and AGENTS.md tables must match .claude/README.md
-6. Don't push - /ship handles that
+6. Don't push - /ship-main handles that
 7. Don't invent content - only document what actually exists
 8. Scope tag is metadata, not behavior - don't skip updates based on scope
 

@@ -1,13 +1,13 @@
 ---
 name: checkin-notes
 author: human
-description: Process raw meeting notes from Sam/Dana check-ins into structured notes + action items, then auto-ship. Three-step combo  -  meeting-notes agent formats, action-planner agent extracts todos, then /ship syncs docs and pushes to GitHub. TRIGGER when user says "checkin notes", "format my check-in", "meeting with Sam", "meeting with Dana", or pastes raw check-in notes. Also trigger on "prep for Sam" or "prep for Dana". DO NOT TRIGGER for general meeting notes (use meeting-notes agent) or conference notes (use ingest-conference).
+description: Process raw meeting notes from Sam/Dana check-ins into structured notes + action items, then auto-ship. Three-step combo  -  meeting-notes agent formats, action-planner agent extracts todos, then /ship-main syncs docs and pushes to GitHub. TRIGGER when user says "checkin notes", "format my check-in", "meeting with Sam", "meeting with Dana", or pastes raw check-in notes. Also trigger on "prep for Sam" or "prep for Dana". DO NOT TRIGGER for general meeting notes (use meeting-notes agent) or conference notes (use ingest-conference).
 scope: project
 user_invocable: true
 depends_on:
   - .claude/agents/meeting-notes.md
   - .claude/agents/action-planner.md
-  - .claude/skills/ship/SKILL.md
+  - .claude/skills/ship-main/SKILL.md
   - .claude/rules/meeting-notes-format.md
   - .claude/rules/file-naming.md
 depended_by:
@@ -76,9 +76,9 @@ Show a summary of what was written:
 
 ## Step 4: auto-ship
 
-After the notes are written and the summary is shown, run `/ship` automatically. Do not wait for a separate prompt. The act of running this skill is the instruction to ship.
+After the notes are written and the summary is shown, run `/ship-main` automatically. Do not wait for a separate prompt. The act of running this skill is the instruction to ship.
 
-`/ship` runs docs-sync then git-sync (commit to main, push to GitHub over HTTPS). The check-in note is leaf content, so docs-sync has little to sync; the point of this step is the commit and push, so the notes land in GitHub without a follow-up prompt.
+`/ship-main` runs docs-sync then git-sync (commit to main, push to GitHub over HTTPS). The check-in note is leaf content, so docs-sync has little to sync; the point of this step is the commit and push, so the notes land in GitHub without a follow-up prompt.
 
 Notes on this step:
 - Ambiguities flagged in Step 3 are non-blocking. The notes are already saved, so ship proceeds. If the user later corrects a reading, re-ship with the fix.
@@ -111,4 +111,4 @@ Done when all of these are true:
 - [ ] No action item invented that is not traceable to the raw notes
 - [ ] All raw-note topics accounted for, none silently dropped
 - [ ] Summary shown to the user: topic count, action count, any ambiguities
-- [ ] /ship run automatically after the summary (docs-sync then git-sync push), unless git-sync reported a blocking error
+- [ ] /ship-main run automatically after the summary (docs-sync then git-sync push), unless git-sync reported a blocking error

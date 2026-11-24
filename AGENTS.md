@@ -59,7 +59,7 @@ Use **magic words** to activate instantly. These are defined in `.claude/agents/
 | **eval-harness** | Evaluation framework for AI features (pass@k metrics, acceptance criteria) | Read skill when building AI features |
 | **repo-dive** | Clone an external repo, symlink it, generate deep-dive analysis docs | `/repo-dive <github-url>` |
 | **os-maintain** | Auto-maintain downstream docs after system component changes; scaffold new project repos; keep a genericized portfolio copy in sync | `/os-maintain`, `/os-maintain --new-repo <name>`, `/os-maintain --tag` |
-| **ship** | Sync docs then push to GitHub (runs docs-sync then git-sync) | `/ship` |
+| **ship-main** | Sync docs then push to GitHub (runs docs-sync then git-sync) | `/ship-main` |
 | **wiki-lint** | Keep reference folder README indexes in sync with doc frontmatter | `/wiki-lint`, `/wiki-lint --folder "name"`, `/wiki-lint --report` |
 | **system-retro** | Weekly self-improvement loop: the system audits itself, finds gaps, proposes and applies fixes | `/system-retro`, `/system-retro --quick`, `/system-retro --deep`, `/system-retro --focus AREA` |
 | **ingest-workflows** | Process research exports from an inbox folder into structured workflow and reference docs | `/ingest-workflows` |

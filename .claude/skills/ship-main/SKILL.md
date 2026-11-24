@@ -1,7 +1,7 @@
 ---
-name: ship
+name: ship-main
 author: human
-description: "Sync docs, clean the tree, and push to GitHub. TRIGGER on /ship, \"ship it\", \"push this\", \"commit and push\". Content and work changes; for a rule, skill, or agent change run /os-maintain first."
+description: "Sync docs, clean the tree, and push to main on GitHub. TRIGGER on /ship-main, \"ship it\", \"push this\", \"commit and push\". Content and work changes; for a rule, skill, or agent change run /os-maintain first. Not the built-in /ship, which works through a branch and a pull request."
 scope: portable
 user_invocable: true
 agent: true
@@ -9,7 +9,7 @@ model: sonnet
 depends_on:
   - .claude/agents/docs-sync.md
   - .claude/agents/git-sync.md
-  - .claude/skills/ship/clean-cc-writes.py
+  - .claude/skills/ship-main/clean-cc-writes.py
 depended_by:
   - CLAUDE.md
   - AGENTS.md
@@ -18,7 +18,9 @@ depended_by:
   - .claude/skills/ingest-workflows/SKILL.md
 ---
 
-# /ship - sync docs + push to GitHub
+# /ship-main - sync docs + push to GitHub
+
+Renamed from `/ship`. Claude Code's built-in `/ship` uses that name, and it works through a branch and a pull request, while this repository commits straight to `main`.
 
 Run these stages in sequence:
 
@@ -63,7 +65,7 @@ After docs-sync, remove three kinds of litter so they do not pile up in the work
 Run the cleanup script with the sandbox disabled (the `.cc-writes` paths sit on the sandbox protected list, so deletion is denied under the sandbox):
 
 ```bash
-python3 .claude/skills/ship/clean-cc-writes.py
+python3 .claude/skills/ship-main/clean-cc-writes.py
 ```
 
 Add `--dry-run` to list what would go, with the reason each target qualifies, without deleting anything. Use it when the scratch pass reports something you did not expect. Add `--include-ignored` only when the owner wants scratch folders inside gitignored folders removed too. `--help` prints usage and exits 0. Any other argument is an error, exits 2, and touches nothing, because the script parses its arguments before it reads the filesystem.

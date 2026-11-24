@@ -121,7 +121,7 @@ description: Brief description of what this skill does and when to use it
 
 Skills in this repo split into three rough categories: communication (first-principles, socratic-questioning, objective-review), research (cs-research, biomedical-research, web-research), and workflow (everything else, from book-builder-hard-skills to bossman-mode). The full table of all 26, with exact invocation syntax, lives in [CLAUDE.md](CLAUDE.md#skills).
 
-A skill can invoke another skill or hand off to an agent. `ship` runs docs-sync then git-sync in sequence. `checkin-notes` runs meeting-notes, then action-planner, then ship. `bossman-mode` dispatches fresh-context subagents per phase, choosing which at runtime rather than following a fixed call chain. `DEPENDENCIES.md` tracks these composition chains under "Skills that invoke other skills," because a change to one skill's output shape can silently break whatever calls it next.
+A skill can invoke another skill or hand off to an agent. `ship-main` runs docs-sync then git-sync in sequence. `checkin-notes` runs meeting-notes, then action-planner, then ship. `bossman-mode` dispatches fresh-context subagents per phase, choosing which at runtime rather than following a fixed call chain. `DEPENDENCIES.md` tracks these composition chains under "Skills that invoke other skills," because a change to one skill's output shape can silently break whatever calls it next.
 
 ### Agents
 
@@ -248,7 +248,7 @@ Think of this as your own system-retro cadence, whatever shape you build it in. 
 
 ### Shipping changes
 
-`ship` is the skill that runs docs-sync, then git-sync, in that order. docs-sync updates the standard documentation files, index tables, counts, cross-references, after content or component changes. git-sync then commits and pushes. Running them as one combined step means a documentation change never lands without the code or content change it describes, and vice versa.
+`ship-main` is the skill that runs docs-sync, then git-sync, in that order. docs-sync updates the standard documentation files, index tables, counts, cross-references, after content or component changes. git-sync then commits and pushes. Running them as one combined step means a documentation change never lands without the code or content change it describes, and vice versa.
 
 ## What is deliberately not included
 

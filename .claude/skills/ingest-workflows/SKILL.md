@@ -15,7 +15,7 @@ depends_on:
   - .claude/rules/system-design-patterns.md
   - .claude/rules/parallel-first.md
   - .claude/rules/plan-then-fan-out.md
-  - .claude/skills/ship/SKILL.md
+  - .claude/skills/ship-main/SKILL.md
   - .claude/skills/wiki-lint/SKILL.md
   - .claude/skills/os-maintain/SKILL.md
   - .claude/scripts/verify_ingest_outputs.py
@@ -318,7 +318,7 @@ Run `/os-maintain` to update downstream docs (README.md counts, CHANGELOG.md, PL
 
 ## Step 7: ship
 
-Run `/ship` to sync docs and push to GitHub. The /ship skill runs docs-sync first (catches any remaining downstream updates) then git-sync.
+Run `/ship-main` to sync docs and push to GitHub. The /ship-main skill runs docs-sync first (catches any remaining downstream updates) then git-sync.
 
 ## Shortcuts to resist
 
@@ -349,7 +349,7 @@ Done when all of these are true:
 - [ ] Wiki-lint ran successfully (0 missing frontmatter)
 - [ ] `verify_ingest_outputs.py` exited 0 with `--changed` and `--index-check`
 - [ ] Os-maintain ran (counts and downstream docs updated)
-- [ ] /ship committed and pushed all changes
+- [ ] /ship-main committed and pushed all changes
 - [ ] Original inbox files deleted after their conversion succeeded, and named in the run report (standing authorization, 2026-08-15, no per-run confirmation)
 - [ ] Work was decomposed and dispatched in parallel where subtasks were independent, or the run report says why it ran sequentially
 - [ ] Every expected worker output was verified to exist and be non-empty before the run was declared done

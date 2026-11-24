@@ -56,7 +56,7 @@ This repo's `.claude/skills/` and `.claude/agents/` are neither plugins nor MCP 
 | Component | Purpose | Location | Activation | Scope | Best for |
 |-----------|---------|----------|------------|-------|----------|
 | Custom agent | Encodes a repeatable, project-aware task with its own tool access | `.claude/agents/` in this repo | Magic words in conversation | This repo only | Formatting meeting notes, running this repo's own review conventions |
-| Custom skill | Encodes a repeatable workflow with explicit steps | `.claude/skills/` in this repo | Plain slash command, e.g. `/ship` | This repo only | Multi-step workflows specific to this project, like a docs-sync pass |
+| Custom skill | Encodes a repeatable workflow with explicit steps | `.claude/skills/` in this repo | Plain slash command, e.g. `/ship-main` | This repo only | Multi-step workflows specific to this project, like a docs-sync pass |
 | Plugin | Installable bundle of general-purpose skills, agents, and hooks | Global plugin cache, outside this repo | Namespaced slash command, or auto-spawned agent | Every project on the machine | General dev process: TDD conventions, debugging method, code review scoring |
 | MCP server | Connector that exposes one external tool or API as callable tools | `.mcp.json` (project) or global settings | Called automatically when relevant, no slash command | The one external system it connects to | Reaching a note-taking app, a transcript store, or a search API that has no CLI equivalent |
 

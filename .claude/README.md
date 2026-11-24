@@ -71,7 +71,7 @@ This directory contains Claude Code configuration for this repository.
     ├── repo-dive/SKILL.md
     ├── deep-dive/SKILL.md
     ├── os-maintain/SKILL.md
-    ├── ship/SKILL.md
+    ├── ship-main/SKILL.md
     ├── wiki-lint/SKILL.md
     ├── system-retro/SKILL.md
     ├── ingest-workflows/SKILL.md

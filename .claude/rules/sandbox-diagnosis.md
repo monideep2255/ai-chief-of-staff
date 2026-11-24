@@ -48,7 +48,7 @@ git diff --name-only HEAD origin/main | grep -E '^\.(claude|agents)/'   # any ou
 git merge --ff-only origin/main                                    # dangerouslyDisableSandbox: true only when the grep printed paths
 ```
 
-The split matters twice. The protected-path check runs before any file is touched, so the half-applied tree below never forms. And the merge needs no network, so a sandbox-off retry cannot fail to reach the remote. `git-sync` and `/ship` Step 1 both use this form.
+The split matters twice. The protected-path check runs before any file is touched, so the half-applied tree below never forms. And the merge needs no network, so a sandbox-off retry cannot fail to reach the remote. `git-sync` and `/ship-main` Step 1 both use this form.
 
 The trap: the first sandboxed attempt does not fail cleanly. Git begins the fast-forward checkout, mutates some files, then aborts when it hits the first protected path, leaving a half-applied working tree (files deleted or modified toward the target while HEAD still points at the old commit). Do not retry the pull on top of that mess. Git refuses with "local changes would be overwritten" and "untracked files would be overwritten," because the half-applied changes now look like local edits.
 

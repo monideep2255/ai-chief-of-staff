@@ -54,7 +54,7 @@ Skills, agents, and rules that depend on each other.
 | ship | docs-sync agent, git-sync agent |
 | deep-dive | web-research (topic-mode engine); dispatches a fresh-context grader agent |
 | system-retro | objective-review |
-| checkin-notes | meeting-notes agent, action-planner agent, ship skill |
+| checkin-notes | meeting-notes agent, action-planner agent, ship-main skill |
 | ingest-workflows | ship |
 | bossman-mode | dispatches fresh-context subagents per phase; no fixed skill invocation, chosen at runtime |
 
@@ -98,7 +98,7 @@ Skills, agents, and rules that depend on each other.
 | Skill | Uses rules |
 |-------|-----------|
 | bossman-mode | bossman-mode rule (behavioral overrides), parallel-first, boil-the-lake, goal-contracts, anti-rationalization |
-| checkin-notes | meeting-notes agent, action-planner agent, ship skill, meeting-notes-format rule, file-naming rule |
+| checkin-notes | meeting-notes agent, action-planner agent, ship-main skill, meeting-notes-format rule, file-naming rule |
 | handoff | writing-style rule, file-protection rule |
 | deep-dive | doc-construction, writing-style, self-eval-loop, pdf-docx-conversion |
 

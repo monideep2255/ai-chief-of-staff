@@ -41,7 +41,7 @@ The test: would reversing this decision require significant rework across multip
 
 ### Automated enforcement
 
-Decision logging is enforced by docs-sync during /ship. docs-sync scans for structural changes (new folders, reorganizations, new system components, process changes) and evaluates whether a loggable decision was made. If it qualifies as heavyweight, docs-sync appends the row to DECISIONS.md automatically. No prompting the user.
+Decision logging is enforced by docs-sync during /ship-main. docs-sync scans for structural changes (new folders, reorganizations, new system components, process changes) and evaluates whether a loggable decision was made. If it qualifies as heavyweight, docs-sync appends the row to DECISIONS.md automatically. No prompting the user.
 
 This replaces the old model of "remember to log after every debate." Decisions now get caught by the system, not by discipline.
 

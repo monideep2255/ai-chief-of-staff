@@ -13,7 +13,7 @@ depended_by:
   - CLAUDE.md
   - AGENTS.md
   - .claude/README.md
-  - .claude/skills/ship/SKILL.md
+  - .claude/skills/ship-main/SKILL.md
   - .claude/rules/git-workflow.md
 ---
 

@@ -11,7 +11,7 @@ depends_on:
   - .claude/rules/file-naming.md
   - .claude/rules/file-protection.md
   - .claude/rules/pdf-docx-conversion.md
-  - .claude/skills/ship/SKILL.md
+  - .claude/skills/ship-main/SKILL.md
   - .claude/skills/wiki-lint/SKILL.md
   - .claude/skills/os-maintain/SKILL.md
   - Conference-notes/README.md
@@ -173,7 +173,7 @@ Run `/os-maintain` to update downstream docs (README.md counts, CHANGELOG.md).
 
 ### Step 4: ship
 
-Run `/ship` to sync docs and push to GitHub.
+Run `/ship-main` to sync docs and push to GitHub.
 
 ## Exit checklist
 
@@ -184,7 +184,7 @@ Done when all of these are true:
 - [ ] All docs placed in correct destination folder with sentence-case underscore filenames (Step 2 / Step G4)
 - [ ] Wiki-lint reports 0 missing frontmatter and READMEs regenerated (Step 3)
 - [ ] Os-maintain updated downstream docs (README counts, CHANGELOG) (Step 3)
-- [ ] Changes committed and pushed via /ship (Step 4)
+- [ ] Changes committed and pushed via /ship-main (Step 4)
 
 ## Parallelization
 

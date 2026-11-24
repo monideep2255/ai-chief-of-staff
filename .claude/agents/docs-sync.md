@@ -19,7 +19,7 @@ depended_by:
   - CLAUDE.md
   - AGENTS.md
   - .claude/README.md
-  - .claude/skills/ship/SKILL.md
+  - .claude/skills/ship-main/SKILL.md
 ---
 
 You are a documentation synchronization assistant for the user's own repository built on this framework.

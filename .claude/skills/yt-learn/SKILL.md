@@ -190,7 +190,7 @@ For each change the user approves, and only then:
 - knowledge doc: write to the right `Reference/` folder and run `/wiki-lint`.
 - Any adopted OS change: append a row to `OS_IMPROVEMENTS.md` per `os-improvement-logging.md`.
 
-Then recommend `/os-maintain` (OS component sync) followed by `/ship`.
+Then recommend `/os-maintain` (OS component sync) followed by `/ship-main`.
 
 ## Exit checklist
 
