@@ -70,6 +70,8 @@ A skill or subagent description is the only thing the agent sees before deciding
 
 The trap: never summarize the workflow in the description. If the description spells out the steps, the agent follows that summary and skips loading the body, so it runs a degraded version of the component. The description answers "should I open this now?", never "what are the steps?". This is the routing half of progressive disclosure, and it pairs with the standing principle that skill bodies never get inlined into always-on context (only name and description live there).
 
+Before naming a new skill, check the name against the runtime's built-in slash commands, because a built-in command shadows a skill of the same name. The `ship` skill in this repository was renamed `ship-main` for that reason.
+
 ### 6. Always-on components cost per turn, not once
 
 Anything loaded into standing context (an always-on rule, the project instruction file, a tool schema, an MCP server's tool list) is re-sent on every single turn of every session. Its cost is recurring, not one-time. A 100-line rule that fires on one turn in fifty still bills on all fifty. This is why a rule set grows expensive quietly: each individual addition looks small, and nothing ever measures the total.
