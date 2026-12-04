@@ -71,6 +71,8 @@ Before saying "good" or "ready":
 
 ## Output format
 
+When a dispatching prompt names its own return format or length, that format overrides the template below.
+
 ```markdown
 ## Objective review: [name]
 

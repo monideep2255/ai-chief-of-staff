@@ -1,7 +1,7 @@
 ---
 name: os-maintain
 author: human
-description: "Update downstream indexes after a rule, skill, agent, or config change; --new-repo scaffolds a repository, --tag audits scope. TRIGGER on /os-maintain, \"update indexes\", \"scaffold repo\", \"check scope tags\". Not content-only changes (ship)."
+description: "Update downstream indexes after a rule, skill, agent, or config change; --new-repo scaffolds a repository, --tag audits scope. TRIGGER on /os-maintain, \"update indexes\", \"scaffold repo\", \"check scope tags\". Not content-only changes (ship-main)."
 scope: project
 user_invocable: true
 agent: true
