@@ -425,7 +425,7 @@ Write to `Forge/logs/system-retro/YYYY-MM-DD.md`:
 |---|-------|------|-------|--------------------|
 | 1 | [title] | [area] | [N] | [reason] |
 
-### Recurring from last retro
+### Carried over from last retro
 
 | # | Issue | Retros open | Why still open |
 |---|-------|-------------|----------------|
@@ -436,7 +436,7 @@ Write to `Forge/logs/system-retro/YYYY-MM-DD.md`:
 - **Issues found:** [N]
 - **Issues fixed this session:** [N]
 - **Issues from last retro fixed since then:** [N/total]
-- **Recurring issues:** [N]
+- Still open from earlier retros: [N]
 - **Net improvement:** [positive/neutral/negative]
 
 ## System changelog
