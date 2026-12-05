@@ -100,6 +100,8 @@ Run at least two arms over an identical evaluation set with identical scoring:
 
 Add a third arm whenever a specific component is in question: the pipeline with that one stage disabled. The gap isolates what that stage is worth, which is the only honest way to defend keeping an expensive stage.
 
+Run the arms once for each model tier that will run the pipeline, and report the tier beside each result. A stage can earn its cost on one tier and lose it on another. Pattern source: the FreeHand repository dive, whose README reports that a minimal harness beats each vendor's own harness with frontier models and loses to it by 5.1 to 6.7 points with lower-tier models on the same benchmark.
+
 Two rules keep the comparison fair. The grader must be a different model from the one being graded, or it scores its own habits. And every arm faces the same bar, the same prompts, and the same handling of unrunnable cases, with excluded items named and counted rather than quietly dropped.
 
 Report the arms together. "82 percent" is a claim about nothing. "82 percent against a 61 percent single-call baseline, same 50 items, same grader" is a measurement. Pattern source: the pr-af repository dive, which runs a mid-tier open model and competes on pipeline architecture, a claim that means nothing without the baseline published beside it.
