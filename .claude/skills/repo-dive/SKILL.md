@@ -46,7 +46,7 @@ Read the repo thoroughly:
 - Key source files (entry points, core modules, config)
 - File tree structure
 - Examples/tests
-- Headline claims: for each number the repository advertises, name the dimension it leaves out (speed, cost, accuracy, disk, failure rate) and search for whether the repository measures that dimension anywhere. A missing measurement goes in the known gaps as a negative finding. Worked instance: AirLLM reports GPU memory for every model and speed for none. Also name the regime each number holds in: the model tier, the scale, or the task type. A claim with no stated regime gets the same negative finding. Worked instance: FreeHand states that its lead holds for frontier models and reverses for lower-tier ones.
+- Headline claims: for each number the repository advertises, name the dimension it leaves out (speed, cost, accuracy, disk, failure rate) and search for whether the repository measures that dimension anywhere. A missing measurement goes in the known gaps as a negative finding. Worked instance: AirLLM reports GPU memory for every model and speed for none. Also name the regime each number holds in: the model tier, the scale, or the task type. A claim with no stated regime gets the same negative finding. Worked instance: FreeHand states that its lead holds for frontier models and reverses for lower-tier ones. Also ask whether the repository ships the inputs that regenerate each number. A number that only its authors can reproduce is a claim, and it goes in the known gaps. Worked instance: shunt's README reports token savings from a 162,000-line monorepo that is not shipped, and its own benchmark uses 692 lines of fixtures.
 
 ### Step 2b: GitDiagram second opinion (public GitHub repositories only)
 
