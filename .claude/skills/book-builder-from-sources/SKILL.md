@@ -23,7 +23,7 @@ Synthesize a folder of markdown research files into a structured, first-principl
 /book-builder-from-sources <topic> --source <path>
 ```
 
-**Examples:**
+Examples:
 
 - `/book-builder-from-sources ai-product-management --source "Learning/local-sources/AI-Product-Management/"`
 - `/book-builder-from-sources ai-agents --source "Learning/local-sources/AI-Agents-and-MCP/"`
@@ -84,11 +84,11 @@ Use lowercase hyphenated names for folders and files. Zero-padded two-digit chap
 
 ### Step 6: write readme.md
 
-Same format as `Learning/hard-skills/<topic>/README.md` in `book-builder-hard-skills` (title, how to use it, full table of contents with links, progress tracker, writing philosophy) but add a **Source Material** section listing: source folder path, number of files synthesized, and key attributions.
+Same format as `Learning/hard-skills/<topic>/README.md` in `book-builder-hard-skills` (title, how to use it, full table of contents with links, progress tracker, writing philosophy) but add a Source Material section listing: source folder path, number of files synthesized, and key attributions.
 
 ### Step 7: write chapters (phase 2 deep reading + writing)
 
-For each Part, deeply read the full content of only the source files mapped to that Part's chapters. Then synthesize using the **hard-skills chapter template**:
+For each Part, deeply read the full content of only the source files mapped to that Part's chapters. Then synthesize using the hard-skills chapter template:
 
 ```markdown
 # Chapter n: <title>
@@ -136,12 +136,12 @@ How to apply:
 
 ### Step 9: source-specific rules (critical)
 
-- **No copy-paste.** Rewrite all content in clear, authoritative first-principles voice
-- **Deduplicate aggressively.** When multiple files cover the same concept, pick the clearest explanation and merge unique details
-- **Preserve attributions.** Keep named sources (e.g., "According to Chip Huyen...", "the Anthropic agent guidelines...")
-- **Preserve specifics.** Keep frameworks, step-by-step processes, data points, and real examples from the sources
-- **Strip boilerplate.** Remove Perplexity headers, citation footnote markers, and conversation artifacts
-- **Handle images.** If source folder contains relevant diagrams, copy to book directory and reference them
+- No copy-paste. Rewrite all content in clear, authoritative first-principles voice
+- Deduplicate aggressively. When multiple files cover the same concept, pick the clearest explanation and merge unique details
+- Preserve attributions. Keep named sources (e.g., "According to Chip Huyen...", "the Anthropic agent guidelines...")
+- Preserve specifics. Keep frameworks, step-by-step processes, data points, and real examples from the sources
+- Strip boilerplate. Remove Perplexity headers, citation footnote markers, and conversation artifacts
+- Handle images. If source folder contains relevant diagrams, copy to book directory and reference them
 
 ### Step 10: writing rules
 
@@ -149,7 +149,7 @@ Same rules as `book-builder-hard-skills`:
 
 - Max 25 words per sentence. Active voice. No jargon without immediate definition
 - 3-5 Mermaid diagrams per chapter (non-negotiable)
-- **No literal `\n` in Mermaid diagrams.** Use actual line breaks. After writing, verify no `\n` text appears inside any ```mermaid block.
+- No literal `\n` in Mermaid diagrams. Use actual line breaks. After writing, verify no `\n` text appears inside any ```mermaid block.
 - Every concept starts with WHY before HOW
 - Quality test: Could a smart high schooler understand this?
 

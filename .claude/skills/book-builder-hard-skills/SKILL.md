@@ -156,11 +156,11 @@ Write chapters in batches by part. After each batch, report progress. Use parall
 
 ## Options
 
-- `/book-builder <topic> --outline-only` -- Only show proposed structure
-- `/book-builder <topic> --part N` -- Only write Part N
-- `/book-builder <topic> --chapter N` -- Only write Chapter N
-- `/book-builder <topic> --chapters N-M` -- Write range of chapters
-- `/book-builder <topic> --quick` -- Shorter chapters (skip Real-World Example and Quiz)
+- `/book-builder-hard-skills <topic> --outline-only` -- Only show proposed structure
+- `/book-builder-hard-skills <topic> --part N` -- Only write Part N
+- `/book-builder-hard-skills <topic> --chapter N` -- Only write Chapter N
+- `/book-builder-hard-skills <topic> --chapters N-M` -- Write range of chapters
+- `/book-builder-hard-skills <topic> --quick` -- Shorter chapters (skip Real-World Example and Quiz)
 
 ## Anti-patterns
 

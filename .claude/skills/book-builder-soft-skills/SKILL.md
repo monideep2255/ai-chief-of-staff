@@ -17,7 +17,7 @@ depended_by:
 
 Generate a practice-oriented book on any soft skill topic. Written in first-principles style with frameworks, scripts, practice scenarios, and self-assessments.
 
-**Key difference from hard-skills books:** Soft skills need practice, not just understanding. Every chapter gives you exact words to say, situations to practice, and ways to measure yourself.
+Key difference from hard-skills books: Soft skills need practice, not just understanding. Every chapter gives you exact words to say, situations to practice, and ways to measure yourself.
 
 ## Invocation
 
@@ -25,11 +25,11 @@ Generate a practice-oriented book on any soft skill topic. Written in first-prin
 /book-builder-soft-skills <topic>
 ```
 
-**Examples:**
+Examples:
 - `/book-builder-soft-skills executive presence`
-- `/book-builder-soft stakeholder management`
-- `/book-builder-soft influence and persuasion`
-- `/book-builder-soft communication for leaders`
+- `/book-builder-soft-skills stakeholder management`
+- `/book-builder-soft-skills influence and persuasion`
+- `/book-builder-soft-skills communication for leaders`
 
 ## Workflow
 
@@ -111,19 +111,19 @@ Include ONE Mermaid diagram showing the framework visually.]
 [3-5 specific scripts for common situations. Format:]
 
 ### Situation: [describe the moment]
-**Instead of:** "[What most people say]"
-**Say this:** "[The better version]"
-**Why it works:** [1 sentence explaining the psychology]
+Instead of: "[What most people say]"
+Say this: "[The better version]"
+Why it works: [1 sentence explaining the psychology]
 
 ## Practice scenarios
 [2-3 scenarios the reader can mentally rehearse or role-play.]
 
 ### Scenario 1: [title]
-**Setup:** [Describe the situation in 2-3 sentences]
-**Your role:** [Who you are in this scenario]
-**The challenge:** [What makes this hard]
-**Try this:** [Suggested approach using the chapter's framework]
-**Watch out for:** [Common mistake in this situation]
+Setup: [Describe the situation in 2-3 sentences]
+Your role: [Who you are in this scenario]
+The challenge: [What makes this hard]
+Try this: [Suggested approach using the chapter's framework]
+Watch out for: [Common mistake in this situation]
 
 ## Self-assessment
 [A 5-question checklist. Each item is a concrete behavior, not a vague trait.]
@@ -136,11 +136,11 @@ Rate yourself 1-5 on each (1 = never do this, 5 = do this consistently):
 - [ ] [Specific observable behavior 4]
 - [ ] [Specific observable behavior 5]
 
-**Score interpretation:**
-- **20-25:** You're strong here. Focus on coaching others.
-- **15-19:** Solid foundation. Pick one behavior to sharpen.
-- **10-14:** Real growth opportunity. Practice one script daily this week.
-- **Below 10:** Start with the first script. Use it in your next meeting.
+Score interpretation:
+- 20-25: You're strong here. Focus on coaching others.
+- 15-19: Solid foundation. Pick one behavior to sharpen.
+- 10-14: Real growth opportunity. Practice one script daily this week.
+- Below 10: Start with the first script. Use it in your next meeting.
 
 ## Common mistakes
 [3-4 mistakes people make. Format:]
@@ -155,7 +155,7 @@ Rate yourself 1-5 on each (1 = never do this, 5 = do this consistently):
 
 ### Step 7: writing rules
 
-**Language:**
+Language:
 - No jargon without immediate definition
 - Short sentences. One idea per sentence. Max 25 words
 - Active voice always
@@ -163,31 +163,31 @@ Rate yourself 1-5 on each (1 = never do this, 5 = do this consistently):
 - No buzzwords: "leverage", "utilize", "facilitate", "synergy"
 - Write like you're coaching a friend, not lecturing a class
 
-**Structure:**
+Structure:
 - Every concept starts with WHY before HOW
 - Build simple to complex within each chapter
 - Each chapter self-contained but references previous ones
 - Lead with the pain of not having this skill
 
-**Diagrams:**
+Diagrams:
 - 1-2 Mermaid diagrams per chapter (frameworks and flows only)
 - Use `flowchart` or `graph` types
 - Diagrams show decision trees, frameworks, or process flows
 - Every diagram followed by explanatory paragraph
 - Keep node labels under 30 characters
-- **No literal `\n` in Mermaid diagrams.** Use actual line breaks. After writing, verify no `\n` text appears inside any ```mermaid block.
+- No literal `\n` in Mermaid diagrams. Use actual line breaks. After writing, verify no `\n` text appears inside any ```mermaid block.
 
-**Scripts:**
+Scripts:
 - Every chapter MUST have at least 3 scripts with "Instead of / Say this" format
 - Scripts must be specific enough to use verbatim
 - Include the psychology of WHY the script works
 
-**Practice:**
+Practice:
 - Every chapter MUST have at least 2 practice scenarios
 - Scenarios must be realistic workplace situations
 - Include what to watch out for (common traps)
 
-**Quality tests:**
+Quality tests:
 - Could someone use the scripts in their next meeting?
 - Does every self-assessment item describe an observable behavior?
 - Is every "common mistake" something the reader will recognize in themselves?
@@ -206,11 +206,11 @@ Write chapters in batches by part. After each batch, report progress. Use parall
 
 ## Options
 
-- `/book-builder-soft <topic> --outline-only` -- Only show proposed structure
-- `/book-builder-soft <topic> --part N` -- Only write Part N
-- `/book-builder-soft <topic> --chapter N` -- Only write Chapter N
-- `/book-builder-soft <topic> --chapters N-M` -- Write range of chapters
-- `/book-builder-soft <topic> --quick` -- Shorter chapters (skip Practice Scenarios and Self-Assessment)
+- `/book-builder-soft-skills <topic> --outline-only` -- Only show proposed structure
+- `/book-builder-soft-skills <topic> --part N` -- Only write Part N
+- `/book-builder-soft-skills <topic> --chapter N` -- Only write Chapter N
+- `/book-builder-soft-skills <topic> --chapters N-M` -- Write range of chapters
+- `/book-builder-soft-skills <topic> --quick` -- Shorter chapters (skip Practice Scenarios and Self-Assessment)
 
 ## Quality checks
 

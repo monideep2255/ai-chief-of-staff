@@ -70,14 +70,14 @@ What disease/condition does this address? What was found? Why does it matter?
 - Competitive landscape (other treatments in development)
 
 ## Actionable takeaways
-- **For researchers:** What questions remain? What to study next?
-- **For clinicians:** How might this change practice?
-- **For industry/investors:** Market opportunity, timeline to approval
+- For researchers: What questions remain? What to study next?
+- For clinicians: How might this change practice?
+- For industry/investors: Market opportunity, timeline to approval
 
 ## Assessment
-- **Strengths:** Study quality, effect size, novelty
-- **Limitations:** Study design issues, generalizability
-- **What to watch:** Next steps, upcoming trials, regulatory path
+- Strengths: Study quality, effect size, novelty
+- Limitations: Study design issues, generalizability
+- What to watch: Next steps, upcoming trials, regulatory path
 ```
 
 ### Step 5: save digest
@@ -86,17 +86,17 @@ Save the analysis to: `Automations/research/biomedical/digests/YYYY-MM-DD.md`
 ## Disease focus
 
 Priority diseases (high unmet need, no cure):
-- **Neurodegeneration:** Alzheimer's, Parkinson's, dementia
-- **Cancer:** Various types, especially hard-to-treat
-- **Metabolic:** Type 2 diabetes, metabolic syndrome, obesity
-- **Cardiovascular:** Heart failure, atherosclerosis
+- Neurodegeneration: Alzheimer's, Parkinson's, dementia
+- Cancer: Various types, especially hard-to-treat
+- Metabolic: Type 2 diabetes, metabolic syndrome, obesity
+- Cardiovascular: Heart failure, atherosclerosis
 
 ## Scoring criteria
 
 Papers are scored on:
-1. **Clinical stage (40%):** Phase 3 > Phase 2 > Phase 1 > preclinical
-2. **Journal impact (30%):** Nature Medicine, Lancet, NEJM, JAMA, etc.
-3. **Translation keywords (30%):** FDA, approval, efficacy, therapeutic, etc.
+1. Clinical stage (40%): Phase 3 > Phase 2 > Phase 1 > preclinical
+2. Journal impact (30%): Nature Medicine, Lancet, NEJM, JAMA, etc.
+3. Translation keywords (30%): FDA, approval, efficacy, therapeutic, etc.
 
 ## Configuration
 

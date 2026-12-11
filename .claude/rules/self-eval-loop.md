@@ -25,7 +25,7 @@ This is the maker/checker split: the model that produced the output must never b
 1. First agent produces the output (doc, analysis, multi-file change)
 2. Second agent with fresh context receives only the output and the pass/fail criteria
 3. Second agent grades each criterion as pass or fail with a one-line justification
-4. If any criterion fails, iterate: fix the issue, then re-grade
+4. If any criterion fails, a fixer repairs it and a mechanical check confirms the repair. No second grader: one grading pass per deliverable
 
 ### When to apply
 
@@ -67,10 +67,10 @@ Adversary findings land in a shared-ledger file, not scattered across agent outp
 
 Allow:
 - Dispatch a grading agent for any substantial output without asking
-- Iterate on failed criteria without asking
+- Fix failed criteria without asking, and confirm each fix with a mechanical check
 
 Ask:
-- Before running a third iteration (if two rounds of fixes have not resolved a failing criterion, the criterion itself may be wrong)
+- Before a second grading pass on one deliverable (if a fix and its mechanical check have not resolved a failing criterion, the criterion itself may be wrong)
 
 Deny:
 - Never skip the grading step for substantial output in bossman mode

@@ -67,14 +67,14 @@ What problem does this solve? Why does it matter to industry/researchers?
 - Historical context if relevant
 
 ## Actionable takeaways
-- **For researchers:** What to build on or explore
-- **For engineers:** How to apply this practically
-- **For business:** Market opportunities, competitive implications
+- For researchers: What to build on or explore
+- For engineers: How to apply this practically
+- For business: Market opportunities, competitive implications
 
 ## Assessment
-- **Strengths:** What this paper does well
-- **Limitations:** Gaps, weaknesses, or concerns
-- **What to watch:** Future implications and developments
+- Strengths: What this paper does well
+- Limitations: Gaps, weaknesses, or concerns
+- What to watch: Future implications and developments
 ```
 
 ### Step 5: save digest
@@ -83,9 +83,9 @@ Save the analysis to: `Automations/research/cs/digests/YYYY-MM-DD.md`
 ## Scoring criteria
 
 Papers are scored on:
-1. **Affiliation (40%):** Google, OpenAI, Meta, DeepMind, top universities
-2. **Citation velocity (30%):** How fast it's being cited
-3. **Market keywords (30%):** Production, deployment, scalable, real-world, etc.
+1. Affiliation (40%): Google, OpenAI, Meta, DeepMind, top universities
+2. Citation velocity (30%): How fast it's being cited
+3. Market keywords (30%): Production, deployment, scalable, real-world, etc.
 
 ## Configuration
 
