@@ -44,6 +44,13 @@ Write these before the first action, not after:
 4. Constraints: what must stay true throughout (no deletions without asking, no secrets in logs, style rules hold).
 5. Blocked-stop: the condition under which you stop and report rather than guess. A blocked stop is a valid, honest end state, not a failure to hide.
 
+### Two tests on the contract before the run starts
+
+Both come from the rattle repository dive, where a proof can pass against a contract that says too little, and where the authors plant faults to learn whether their checks can fail at all.
+
+- Laziest-output test, on the done-when: name the laziest output that would still meet the done-when, such as an empty file, a stub, or a result that ignores an error. If that output is not acceptable, tighten the done-when before the first action. The reward hacking guard below stops a run from corrupting its check. This test catches the other half: a check that an honest but lazy run already satisfies.
+- Seeded-fault test, on the verify surface: a new or changed gate (a hook, a guard, a lint, or a verify script) is shown one seeded violation per class it claims to catch, and it must refuse each one before it counts as a verify surface. Record the seeded case beside the gate. A gate that has never been shown to fail has not been tested.
+
 ### Mark what you could not fill, never leave it blank
 
 An element you could not determine is written down as unknown, with a marker, not left empty. A blank reads as "nothing needed here" to the next reader and to the next agent; an explicit marker reads as "this is missing and someone owes it." The two look identical in a rendered document and mean opposite things.

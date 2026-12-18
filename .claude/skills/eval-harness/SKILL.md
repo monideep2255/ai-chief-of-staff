@@ -180,6 +180,17 @@ Record the cause next to the case. A one-line note naming what varied and what f
 
 Worked instance: a bench end-to-end spec failed about once in sixty because the playhead it asserted on advanced every 134 ms while the test polled at 1 s, so the poll could land anywhere in the cycle. The fix was not a longer timeout. It was a MutationObserver accumulator, because a value that only ever grows cannot be aliased by the polling interval. The threshold was then recalibrated with CPU throttling on, which is the condition the original failure needed. Source: the bench repository dive.
 
+### Tuned sets and held-out sets
+
+A case that has guided a change can no longer measure that change. Once a query, a document, or an expected answer has been used to adjust a prompt, a threshold, or a ranking, the system has been fitted to it, and its score overstates quality on everything else.
+
+- Mark every case as tuned or held out. A case is tuned from the moment its result informs any change, including a change made after only looking at its timing or its failure.
+- Report the headline score from held-out cases only, and state the count of each set beside it. A score over tuned cases is labeled as such.
+- A held-out case that later guides a change moves to the tuned set, and the report says so. Do not keep reporting it as held out.
+- When no held-out cases remain, say that the reported score is a tuned score. Do not present it as a measure of quality on new input.
+
+Worked instance: the rattle repository's verified zlib was tuned on one public benchmark set and reported on 42 files it was not tuned on. Its benchmark README also admits that one change came from timings on those 42 files, which is why the third bullet exists. Source: the rattle repository dive.
+
 ## Acceptance criteria template
 
 Use this template for each bot:
