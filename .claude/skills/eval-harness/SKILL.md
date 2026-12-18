@@ -121,6 +121,7 @@ Report the difference as an interval, judged blind. The judge never sees which a
 A figure after a fix is a measurement only when the frozen case set was rerun through the change that actually shipped. Anything else is a projection, and it is written as one.
 
 - Measured: the same cases, the same grader, and the same scoring, rerun after the change landed. Report it with the run date.
+- Tuned or held out: a rerun on cases that guided the fix is a measurement, and it is labeled a tuned score. Only a rerun on held-out cases is the headline, per "Tuned sets and held-out sets" below.
 - Projected: an estimate from reasoning about which failures the fix should cover. Label it "projected", name the method, and never put it in a headline or a before-and-after table as if it ran.
 - Ambiguous population: when "the last 50 runs" or "recent sessions" can mean two different sets, report both denominators side by side rather than picking one.
 
@@ -189,7 +190,7 @@ A case that has guided a change can no longer measure that change. Once a query,
 - A held-out case that later guides a change moves to the tuned set, and the report says so. Do not keep reporting it as held out.
 - When no held-out cases remain, say that the reported score is a tuned score. Do not present it as a measure of quality on new input.
 
-Worked instance: the rattle repository's verified zlib was tuned on one public benchmark set and reported on 42 files it was not tuned on. Its benchmark README also admits that one change came from timings on those 42 files, which is why the third bullet exists. Source: the rattle repository dive.
+Worked instance: the rattle repository's verified zlib was tuned on one public benchmark set and reported on 42 files it described as held out. Its benchmark README also admits that one change came from timings on those 42 files, which is why the third bullet exists. Source: the rattle repository dive.
 
 ## Acceptance criteria template
 
@@ -215,6 +216,7 @@ Use this template for each bot:
 - pass@3 >= Y%
 - pass^3 >= Z% (if critical path)
 - Report every pass@k with its k, its pass@1 companion, and the optimistic-by-construction note
+- Case counts: tuned N, held-out M; headline score from held-out cases only
 - Evidence record byte-identical before and after the answer pass (retrieval-and-answer bots only)
 ```
 
