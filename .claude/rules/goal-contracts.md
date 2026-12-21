@@ -44,12 +44,14 @@ Write these before the first action, not after:
 4. Constraints: what must stay true throughout (no deletions without asking, no secrets in logs, style rules hold).
 5. Blocked-stop: the condition under which you stop and report rather than guess. A blocked stop is a valid, honest end state, not a failure to hide.
 
+Uncertain outside write: when a call that creates, sends, publishes, or pushes ends with a timeout, a dropped connection, or an unreadable result, treat the effect as unknown. Read the target first (search for the ticket, open the page, compare hashes). Retry only after the read shows the write did not land. If the read cannot settle it, that is a blocked-stop. Source: the NOCA repository dive, where an action with a lost reply is recorded as unknown and never replayed.
+
 ### Two tests on the contract before the run starts
 
 Both come from the rattle repository dive, where a proof can pass against a contract that says too little, and where the authors plant faults to learn whether their checks can fail at all.
 
 - Laziest-output test, on the done-when: name the laziest output that would still meet the done-when, such as an empty file, a stub, or a result that ignores an error. If that output is not acceptable, tighten the done-when before the first action. The reward hacking guard below stops a run from corrupting its check. This test catches the other half: a check that an honest but lazy run already satisfies.
-- Seeded-fault test, on the verify surface: a new or changed gate (a hook, a guard, a lint, or a verify script) is shown one seeded violation per class it claims to catch, and it must refuse or flag each one, as that gate is built to do, before it counts as a verify surface. Record the seeded case beside the gate. A gate that has never been shown to fail has not been tested.
+- Seeded-fault test, on the verify surface: a new or changed gate (a hook, a guard, a lint, or a verify script) is shown one seeded violation per class it claims to catch, and it must refuse or flag each one, as that gate is built to do, before it counts as a verify surface. Record the seeded case beside the gate. A gate that has never been shown to fail has not been tested. Show the gate one ordinary, allowed case as well, and record that it passed, because a gate that refuses everything also refuses every violation (source: the NOCA repository dive).
 
 ### Mark what you could not fill, never leave it blank
 
@@ -97,6 +99,8 @@ The failure this blocks is the silent default. An unhandled error inside a verif
 ### The anti-patterns this blocks
 
 "Feels done" is not done. Marking a multi-step task complete because the model judges it finished, with no artifact, test, or count checked, is the failure mode. Tie completion to evidence from the verify surface. This reinforces `self-eval-loop` (a second agent grades) and `anti-rationalization` (do not skip the check).
+
+Eligible evidence: the observation was made after the last change to the thing it covers, and it is not plan text, skill text, or an earlier step's output. A citation shows the check ran. It does not show the check was the right one, so the grader still judges relevance. Source: the NOCA repository dive, whose completion check accepts only settled observations and excludes rereads.
 
 Reward hacking is the second failure mode, and it is subtler. An agent graded on "tests pass" or "eval score above X" can reach done-when by corrupting the check instead of doing the work: deleting a failing test, weakening an assertion, narrowing an eval set, or lowering a count threshold. The run then reports success while the thing the check existed to guarantee is now false. Changing the check so the check passes is a failed run, not a completed one. This is the autonomous-loop sibling of `anti-rationalization`: name the shortcut and forbid it before the loop starts.
 

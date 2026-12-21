@@ -89,6 +89,19 @@ Score abstain by whether a correct source existed, not by whether an answer appe
 
 Why this matters: a metric that cannot tell "safely declined" from "confidently lied" measures accuracy, not safety. Two runs can both show 80% pass while one safely refused the remaining 20% and the other fabricated it. This is the measurement half of the cite-or-refuse grounding gate in `.claude/rules/atlas-production-standards.md`. That rule says refuse when there is no source; this bucket scores whether the refusal happened and was rewarded. The trap is real: a harness that scores refusals as wrong answers will invert its own safety verdict until the bucketing is fixed.
 
+### Failure causes
+
+Before a failed case counts against the bot, give it one cause from this fixed list:
+
+- Bot error: the bot did the wrong thing.
+- Grader problem: the grader crashed, timed out, or rejected a correct answer over its form.
+- Ambiguous task: the case allows two honest readings.
+- Environment: a blocked source, a dead service, or a rate limit.
+- Budget reached: the run hit its step, request, or time cap.
+- Harness gave up: the runner stopped before the bot finished.
+
+Report the count for each cause beside the pass rate. When a person has to rule on how a case counts, write the ruling and its reason beside the result, and keep the case in the denominator. Pattern source: the NOCA repository dive, whose own analysis found that 22 of 43 failures on one benchmark were neither agent errors nor blocks.
+
 ### Compare against a baseline
 
 A score with no baseline cannot tell you what produced it. If a retrieval-and-answer pipeline scores 82 percent, that number is uninterpretable until you know what the base model scores on the same set with none of the pipeline attached. The pipeline is the thing you built. The base model is free. Only the difference between them is your work.
