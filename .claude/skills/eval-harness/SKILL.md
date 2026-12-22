@@ -89,6 +89,16 @@ Score abstain by whether a correct source existed, not by whether an answer appe
 
 Why this matters: a metric that cannot tell "safely declined" from "confidently lied" measures accuracy, not safety. Two runs can both show 80% pass while one safely refused the remaining 20% and the other fabricated it. This is the measurement half of the cite-or-refuse grounding gate in `.claude/rules/atlas-production-standards.md`. That rule says refuse when there is no source; this bucket scores whether the refusal happened and was rewarded. The trap is real: a harness that scores refusals as wrong answers will invert its own safety verdict until the bucketing is fixed.
 
+### Run validity
+
+Before a run's grade counts, ask three questions of it:
+
+- Connection: did it run through the connection under test?
+- Model: does the model that answered match the model asked for? An alias or a version suffix is the same model. Another family or tier is not.
+- Task: did it do the task, or look the answer up? A request to the network for the answer, or a search outside its workspace, is a lookup.
+
+A run that fails any question is a finding. List it with its evidence beside the results. It is never a pass and never a fail. Where a question cannot be answered, say on how many runs, as "served model unreported on N of M runs". Name each case file so it carries no name or id from its public source. Pattern source: the harnessrouter repository dive, whose first benchmark pilot fetched its own answer key on its third task.
+
 ### Failure causes
 
 Before a failed case counts against the bot, give it one cause from this fixed list:

@@ -54,6 +54,8 @@ When dispatching parallel subagents, each agent should start with a clean contex
 
 When the input itself is large (long logs, a big result set, a folder of documents), do not stuff it into one prompt. Give the agent tools to treat context as external state it navigates on demand: grep to locate, read a slice, partition the work, recurse if needed. A subagent handed a pointer plus the means to query beats one handed a giant pre-loaded blob. This matters most for long-running research and search agents whose result sets grow fast.
 
+Exact values travel by reference. When a worker must reproduce a hash, an id, or a long path in its output, tell it the command or file to read the value from, and verify the returned value with a mechanical comparison. Do not rely on the worker to copy a long string from its prompt, because a model drops and swaps characters in strings like that. Source: the harnessrouter repository dive.
+
 Context economy (what comes back matters more than what goes out):
 
 Isolation controls what a subagent receives. This controls what it returns, and what any tool call pulls in. Measured on this repository's own transcripts across 147 sessions, content entering context is the single largest cost centre, because every token written once is then re-read on every subsequent turn. A token entering at turn 100 of a 600-turn session costs roughly 51 times its face value. So the question on every tool call and every dispatch is not "can I afford to read this once" but "can I afford to re-read this for the rest of the session".
