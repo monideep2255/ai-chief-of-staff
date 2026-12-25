@@ -12,7 +12,7 @@ depended_by:
 - Don't delete files or folders. Ask the user and wait for confirmation first.
 - Don't create new files unnecessarily -- prefer editing existing documentation.
 - Don't add build/test commands -- this is a documentation repo, not a software project.
-- Exception: `.claude/scripts/` holds the gates and their self-tests. Test commands that prove a gate can fail are allowed there, as the seeded-fault test in `goal-contracts` requires.
+- Exception: `.claude/scripts/` holds the gates and their self-tests. Test commands that prove a gate can fail are allowed there, as the seeded-fault test in `goal-contracts` requires. The same allowance covers a gate script that lives under `.claude/skills/`, for its self-test only.
 - Exception: a self-contained software project folder (if you add one) with its own venv/tests is exempt from the "documentation only" rule below.
 
 ### Standing deletion authorizations

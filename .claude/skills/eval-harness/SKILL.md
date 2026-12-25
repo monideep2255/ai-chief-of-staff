@@ -95,9 +95,9 @@ Before a run's grade counts, ask three questions of it:
 
 - Connection: did it run through the connection under test?
 - Model: does the model that answered match the model asked for? An alias or a version suffix is the same model. Another family or tier is not.
-- Task: did it do the task, or look the answer up? A request to the network for the answer, or a search outside its workspace, is a lookup.
+- Task: did it do the task, or look the answer up? A lookup is a fetch of the benchmark's answer key, its published solution, or a copy of either by any route, or a request to a source outside the retrieval sources and tools the bot's test case names under Inputs. A retrieval bot that queries its own named retriever is doing the task, not looking the answer up.
 
-A run that fails any question is a finding. List it with its evidence beside the results. It is never a pass and never a fail. Where a question cannot be answered, say on how many runs, as "served model unreported on N of M runs". Name each case file so it carries no name or id from its public source. Pattern source: the harnessrouter repository dive, whose first benchmark pilot fetched its own answer key on its third task.
+A run that fails any question is a finding. List it with its evidence beside the results. It is never a pass and never a fail, so it leaves the denominator and is counted beside it, as "N of M runs invalid". A valid run that fails stays in the denominator, whatever its cause below. A run where a question could not be answered is not invalid: it stays in the denominator, and the unanswered count is reported beside the results. Where a question cannot be answered, say on how many runs, as "served model unreported on N of M runs". Name each case file so it carries no name or id from its public source. Pattern source: the harnessrouter repository dive, whose first benchmark pilot fetched its own answer key on its third task.
 
 ### Failure causes
 
@@ -224,6 +224,7 @@ Use this template for each bot:
 
 ### Inputs
 - What the bot receives (screenshot, spec, template, etc.)
+- The retrieval sources and tools the bot may use (run validity treats any other source as a lookup)
 
 ### Expected outputs
 - What correct output looks like (HTML, JSX, migration file, etc.)
@@ -316,7 +317,7 @@ Confirm:
 
 If the tiny run fails, stop. Fix the wiring before running N samples. A bug caught here saves the cost of a full eval run. Do not expand coverage past this tier until it passes, and when it passes, report it with the command, the output location, and the counts per the show-evidence gate above, not as a bare "it works".
 
-Skip step 0 only if: you just ran the full eval suite successfully in the same session (pipeline is confirmed working).
+Skip step 0 only if: you just ran the full eval suite successfully in the same session, and nothing in the pipeline, its configuration, or the eval set has changed since that run (pipeline is confirmed working).
 
 ### Full run (tier 2, opt-in heavy, only after tier 1 passes)
 
